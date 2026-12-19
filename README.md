@@ -35,6 +35,6 @@ Site de convite e confirmação de presença, feito com JavaScript, Vite e Supab
 - `vite.config.js`: porta local 3000, usada pelo retorno do e-mail de recuperação.
 - `netlify.toml`: build, pasta publicada e redirecionamento das rotas.
 - `supabase/01_funcoes_e_seguranca.sql`: políticas RLS e funções RPC para acesso público seguro e indicadores.
-- `Convite.png`: capa fornecida para a página inicial.
+- `public/Convite.png`: capa fornecida; o Vite copia essa pasta para o build publicado.
 
 O prazo é calculado a partir de `convites.disponibilizado_em` mais `configuracoes.prazo_confirmacao_horas` (360 horas como padrão). Cada confirmação usa uma transação PostgreSQL; se uma validação falhar, nenhuma resposta parcial fica salva.
