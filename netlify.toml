@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Envia rotas como /admin para o app SPA sem uma página 404 do Netlify.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
