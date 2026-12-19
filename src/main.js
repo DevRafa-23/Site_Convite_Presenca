@@ -2,7 +2,11 @@ import { createClient } from '@supabase/supabase-js'
 import './style.css'
 
 // A chave anon é pública por definição. O acesso real é protegido por RLS no banco.
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+const supabaseConfigurado = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
+// Só cria o cliente quando as variáveis foram incluídas no build.
+const supabase = supabaseConfigurado
+  ? createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+  : null
 const app = document.querySelector('#app')
 const params = new URLSearchParams(location.search)
 const token = params.get('convite')
@@ -50,9 +54,11 @@ function mostrarTelaRecuperacao() {
 }
 
 // O evento PASSWORD_RECOVERY é enviado pelo Supabase quando o link de redefinição é validado.
-supabase.auth.onAuthStateChange(evento => {
-  if (evento === 'PASSWORD_RECOVERY') mostrarTelaRecuperacao()
-})
+if (supabase) {
+  supabase.auth.onAuthStateChange(evento => {
+    if (evento === 'PASSWORD_RECOVERY') mostrarTelaRecuperacao()
+  })
+}
 
 // Abre a página de confirmação com uma virada animada.
 function virarPagina() {
@@ -291,7 +297,7 @@ async function listarGrupos() {
   })
 }
 
-if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
+if (!supabaseConfigurado) {
   app.innerHTML = '<main class="mensagem"><h1>Configuração necessária</h1><p>Adicione a URL e a chave anon do Supabase ao arquivo .env e reinicie o servidor.</p></main>'
 } else if (emRecuperacao) {
   // Aguarda a sessão criada pelo link. Sem ela, o formulário não permite alterar a senha.
